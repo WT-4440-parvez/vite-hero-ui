@@ -1,29 +1,21 @@
-import { Link } from "@heroui/link";
+import { useState } from "react";
+import Sidebar from "@/components/sidebar";
+import Header from "@/components/header";
 
-import { Navbar } from "@/components/navbar";
+export default function DefaultLayout({ children }: { children: React.ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false);
 
-export default function DefaultLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
   return (
-    <div className="relative flex flex-col h-screen">
-      <Navbar />
-      <main className="container mx-auto max-w-7xl px-6 flex-grow pt-4">
-        {children}
-      </main>
-      <footer className="w-full flex items-center justify-center py-3">
-        <Link
-          isExternal
-          className="flex items-center gap-1 text-current"
-          href="https://heroui.com"
-          title="heroui.com homepage"
-        >
-          <span className="text-default-600">Powered by</span>
-          <p className="text-primary">HeroUI</p>
-        </Link>
-      </footer>
+    <div className="flex h-screen overflow-hidden">
+      {/* Sidebar */}
+      <Sidebar collapsed={collapsed} />
+
+      {/* Main Content Area */}
+      <div className={`flex-1 overflow-y-auto`}>
+        <Header onToggle={() => setCollapsed(!collapsed)} />
+
+        <main>{children}</main>
+      </div>
     </div>
   );
 }

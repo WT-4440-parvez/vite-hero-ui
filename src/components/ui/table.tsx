@@ -190,7 +190,7 @@ export default function HeroTable<T>({
 
             <Dropdown>
               <DropdownTrigger className="hidden sm:flex">
-                <Button endContent={<ChevronDownIcon className="text-small" />} variant="flat">
+                <Button endContent={<ChevronDownIcon className="text-small" />}>
                   Columns
                 </Button>
               </DropdownTrigger>
@@ -216,10 +216,10 @@ export default function HeroTable<T>({
         </div>
 
         <div className="flex justify-between items-center">
-          <span className="text-default-400 text-small">
+          <span className="text-small">
             Total {items.length} records
           </span>
-          <label className="flex items-center text-default-400 text-small">
+          <label className="flex items-center text-small">
             Rows per page:
             <select
               className="bg-transparent outline-none ml-2"
@@ -248,7 +248,7 @@ export default function HeroTable<T>({
   const bottomContent = React.useMemo(() => {
     return (
       <div className="py-2 px-2 flex justify-between items-center">
-        <span className="w-[30%] text-small text-default-400">
+        <span className="w-[30%] text-small">
           {selectedKeys === "all"
             ? "All items selected"
             : `${selectedKeys.size} of ${filteredItems.length} selected`}
@@ -268,7 +268,8 @@ export default function HeroTable<T>({
           <Button
             isDisabled={pages === 1}
             size="sm"
-            variant="flat"
+            variant="solid"
+            color="primary"
             onPress={() => page > 1 && setPage(page - 1)}
           >
             Previous
@@ -276,7 +277,7 @@ export default function HeroTable<T>({
           <Button
             isDisabled={pages === 1}
             size="sm"
-            variant="flat"
+            color="primary"
             onPress={() => page < pages && setPage(page + 1)}
           >
             Next
@@ -326,12 +327,12 @@ export default function HeroTable<T>({
                     return (
                       <div className="relative flex items-center gap-2">
                         <Tooltip content="Details">
-                          <span className="text-lg text-default-400 cursor-pointer active:opacity-50">
+                          <span className="text-lg cursor-pointer active:opacity-50">
                             <EyeIcon />
                           </span>
                         </Tooltip>
                         <Tooltip content="Edit user">
-                          <span className="text-lg text-default-400 cursor-pointer active:opacity-50">
+                          <span className="text-lg cursor-pointer active:opacity-50">
                             <EditIcon />
                           </span>
                         </Tooltip>

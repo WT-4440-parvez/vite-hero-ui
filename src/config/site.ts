@@ -1,29 +1,16 @@
+import { SearchIcon, EditIcon, EyeIcon, DiscordIcon, MoonFilledIcon } from "@/components/icons";
+
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
   name: "Vite + HeroUI",
   description: "Make beautiful websites regardless of your design experience.",
   navItems: [
-    {
-      label: "Home",
-      href: "/",
-    },
-    {
-      label: "Docs",
-      href: "/docs",
-    },
-    {
-      label: "Pricing",
-      href: "/pricing",
-    },
-    {
-      label: "Blog",
-      href: "/blog",
-    },
-    {
-      label: "Ui Demo",
-      href: "/ui-demo",
-    },
+    { label: "Home", href: "/", icon: SearchIcon },
+    { label: "Docs", href: "/docs", icon: EditIcon },
+    { label: "Pricing", href: "/pricing", icon: EyeIcon },
+    { label: "Blog", href: "/blog", icon: DiscordIcon },
+    { label: "SGX UI", href: "/ui-demo", icon: MoonFilledIcon },
   ],
   navMenuItems: [
     {

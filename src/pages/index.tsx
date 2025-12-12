@@ -1,19 +1,20 @@
 import { Link } from "@heroui/link";
-import { Snippet } from "@heroui/snippet";
-import { Code } from "@heroui/code";
 import { button as buttonStyles } from "@heroui/theme";
 
 import { siteConfig } from "@/config/site";
 import { title, subtitle } from "@/components/primitives";
 import { GithubIcon } from "@/components/icons";
 import DefaultLayout from "@/layouts/default";
+import PageContainer from "@/components/page-container";
 import { Button } from "@heroui/button";
+import CustomButton from "@/components/ui/button";
 
 export default function IndexPage() {
   return (
     <DefaultLayout>
-      <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-        <div className="inline-block max-w-lg text-center justify-center">
+      <PageContainer>
+        <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
+          <div className="inline-block max-w-lg text-center justify-center">
           <span className={title()}>Make&nbsp;</span>
           <span className={title({ color: "violet" })}>beautiful&nbsp;</span>
           <br />
@@ -25,7 +26,7 @@ export default function IndexPage() {
           </div>
         </div>
 
-        <div className="flex gap-3">
+  <div className="flex gap-3 flex-wrap justify-center">
           <Link
             isExternal
             className={buttonStyles({
@@ -60,25 +61,33 @@ export default function IndexPage() {
           <Button as="a" href="/pricing" radius="full" color="danger" variant="shadow">
             Danger
           </Button>
-        </div>
-        <div className="flex gap-3 mt-4">
-          <div className="bg-sgx-blue px-4 py-2 rounded-xl font-medium text-sgx-white">
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Excepturi, voluptatum atque? Quos, consectetur quas. Veritatis voluptate, adipisci debitis error recusandae a eaque, ullam, maiores nemo at itaque quidem aliquam laudantium.
-          </div>
-          <div className="bg-sgx-green px-4 py-2 rounded-xl font-medium text-sgx-white">
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Excepturi, voluptatum atque? Quos, consectetur quas. Veritatis voluptate, adipisci debitis error recusandae a eaque, ullam, maiores nemo at itaque quidem aliquam laudantium.
-          </div>
-        </div>
+          <Button as="a" href="/pricing" variant="ghost">
+            Ghost
+          </Button>
+          <Button as="a" href="/pricing" radius="none" variant="bordered">
+            Bordered
+          </Button>
 
-        <div className="mt-8"> 
-          <Snippet hideCopyButton hideSymbol variant="bordered">
-            <span>
-              Get started by editing{" "}
-              <Code color="warning">pages/index.tsx</Code>
-            </span>
-          </Snippet>
+          <CustomButton color="secondary" radius="full" variant="shadow">
+            Test
+          </CustomButton>
+          <CustomButton color="danger" radius="none" variant="shadow">
+            Test
+          </CustomButton>
+          <CustomButton>
+            Test
+          </CustomButton>
         </div>
-      </section>
+        <div className="flex gap-3 mt-4 flex-wrap justify-center">
+          <div className="bg-sgx-blue px-4 py-2 rounded-xl font-medium text-sgx-white max-w-xs">
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Excepturi, voluptatum atque? Quos, consectetur quas. Veritatis voluptate, adipisci debitis error recusandae a eaque, ullam, maiores nemo at itaque quidem aliquam laudantium.
+          </div>
+          <div className="bg-sgx-green px-4 py-2 rounded-xl font-medium text-sgx-white max-w-xs">
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Excepturi, voluptatum atque? Quos, consectetur quas. Veritatis voluptate, adipisci debitis error recusandae a eaque, ullam, maiores nemo at itaque quidem aliquam laudantium.
+          </div>
+        </div>
+        </section>
+      </PageContainer>
     </DefaultLayout>
   );
 }
